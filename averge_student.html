@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Average Calculator</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: monospace;
+      background: #0d0d0d;
+      color: #00ffcc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      width: 550px;
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(0, 0, 0, 0.85);
+      box-shadow: 0 0 20px #00ffcc;
+      text-align: center;
+    }
+
+    h1 {
+      color: #00ffcc;
+    }
+
+    button {
+      width: 32%;
+      padding: 10px;
+      margin: 5px;
+      border: 1px solid #00ffcc;
+      background: black;
+      color: #00ffcc;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00ffcc;
+      color: black;
+    }
+
+    pre {
+      text-align: left;
+      background: #111;
+      padding: 10px;
+      border-radius: 10px;
+      color: #fff;
+      overflow-x: auto;
+    }
+
+    .output {
+      margin-top: 15px;
+      text-align: left;
+      background: #111;
+      padding: 10px;
+      border-radius: 10px;
+      color: #ffd700;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>Student Average System</h1>
+
+    <button onclick="showInput()">Input</button>
+    <button onclick="showProcess()">Process</button>
+    <button onclick="showOutput()">Output</button>
+
+    <div id="display"></div>
+  </div>
+
+  <script>
+    // INPUT DATA
+    const students = {
+      student1: { subject1: 44, subject2: 56, subject3: 87, subject4: 97, subject5: 37 },
+      student2: { subject1: 44, subject2: 56, subject3: 87, subject4: 97, subject5: 37 },
+      student3: { subject1: 44, subject2: 56, subject3: 87, subject4: 97, subject5: 37 }
+    };
+
+    function showInput() {
+      document.getElementById("display").innerHTML =
+        `<pre>INPUT DATA:\n` + JSON.stringify(students, null, 2) + `</pre>`;
+    }
+
+    function showProcess() {
+      document.getElementById("display").innerHTML =
+        `<div class="output">
+          STEP 1: Take all subject values<br>
+          STEP 2: Add all marks<br>
+          STEP 3: Divide by number of subjects (5)<br>
+          STEP 4: Store result as average
+        </div>`;
+    }
+
+    function calculateAverage(data) {
+      let result = {};
+
+      for (let student in data) {
+        let subjects = Object.values(data[student]);
+
+        let sum = subjects.reduce((acc, val) => acc + val, 0);
+        let avg = sum / subjects.length;
+
+        result[student] = {
+          average: Math.round(avg)
+        };
+      }
+
+      return result;
+    }
+
+    function showOutput() {
+      let output = calculateAverage(students);
+
+      document.getElementById("display").innerHTML =
+        `<pre>OUTPUT:\n` + JSON.stringify(output, null, 2) + `</pre>`;
+    }
+  </script>
+
+</body>
+</html>
